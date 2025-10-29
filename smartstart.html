@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Start - Stock Savvy</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><h2>📈 Stock Savvy</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="smartstart.html" class="nav-link active">Smart Start</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Smart Start Header -->
+    <section class="smartstart-header">
+        <div class="container">
+            <h1>Smart Start 🚀</h1>
+            <p>Perfect for beginners! Get safe, AI-powered investment suggestions</p>
+        </div>
+    </section>
+
+    <!-- Risk Assessment -->
+    <section class="risk-assessment" id="riskAssessment">
+        <div class="container">
+            <div class="assessment-card">
+                <h2>Let's Get to Know You</h2>
+                <p>Answer a few simple questions to get personalized recommendations</p>
+                
+                <form id="assessmentForm">
+                    <div class="question-group">
+                        <h3>1. How much would you like to invest?</h3>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="investmentAmount" value="5000">
+                                <span class="radio-custom"></span>
+                                ₹5,000 - ₹10,000
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="investmentAmount" value="15000">
+                                <span class="radio-custom"></span>
+                                ₹10,000 - ₹25,000
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="investmentAmount" value="50000">
+                                <span class="radio-custom"></span>
+                                ₹25,000 - ₹50,000
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="investmentAmount" value="100000">
+                                <span class="radio-custom"></span>
+                                More than ₹50,000
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <h3>2. What's your investment experience?</h3>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="experience" value="beginner">
+                                <span class="radio-custom"></span>
+                                Complete beginner
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="experience" value="some">
+                                <span class="radio-custom"></span>
+                                Some knowledge
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="experience" value="experienced">
+                                <span class="radio-custom"></span>
+                                Experienced investor
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <h3>3. How do you feel about risk?</h3>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="riskTolerance" value="low">
+                                <span class="radio-custom"></span>
+                                I prefer safe investments
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="riskTolerance" value="medium">
+                                <span class="radio-custom"></span>
+                                I can take some risk for better returns
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="riskTolerance" value="high">
+                                <span class="radio-custom"></span>
+                                I'm comfortable with high risk
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">Get My Recommendations</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="recommendations-section" id="recommendationsSection" style="display: none;">
+        <div class="container">
+            <h2>Your Personalized Recommendations 🎯</h2>
+            <div id="recommendationsContent"></div>
+            
+            <div class="next-steps">
+                <h3>Ready to Start?</h3>
+                <div class="steps-grid">
+                    <a href="portfolio.html" class="step-card">
+                        <div class="step-icon">💼</div>
+                        <h4>Try Virtual Portfolio</h4>
+                        <p>Practice with these recommendations risk-free</p>
+                    </a>
+                    <a href="education.html" class="step-card">
+                        <div class="step-icon">📚</div>
+                        <h4>Learn More</h4>
+                        <p>Understand investing basics before you start</p>
+                    </a>
+                    <a href="dashboard.html" class="step-card">
+                        <div class="step-icon">📊</div>
+                        <h4>View Dashboard</h4>
+                        <p>See detailed market analysis and predictions</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/scripts.js"></script>
+    <script>
+        document.getElementById('assessmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const amount = formData.get('investmentAmount');
+            const experience = formData.get('experience');
+            const risk = formData.get('riskTolerance');
+            
+            if (!amount || !experience || !risk) {
+                alert('Please answer all questions to get recommendations.');
+                return;
+            }
+            
+            // Hide assessment and show recommendations
+            document.getElementById('riskAssessment').style.display = 'none';
+            document.getElementById('recommendationsSection').style.display = 'block';
+            
+            // Generate recommendations based on answers
+            const recommendations = generateRecommendations(amount, experience, risk);
+            document.getElementById('recommendationsContent').innerHTML = recommendations;
+        });
+        
+        function generateRecommendations(amount, experience, risk) {
+            let html = '<div class="recommendations-grid">';
+            
+            if (risk === 'low') {
+                html += `
+                    <div class="recommendation-card safe">
+                        <div class="rec-header">
+                            <h4>HDFC Bank</h4>
+                            <span class="safety-badge">🛡️ Safe</span>
+                        </div>
+                        <div class="rec-price">₹1,680 per share</div>
+                        <div class="rec-info">
+                            <p>Stable banking stock with consistent dividends</p>
+                            <div class="rec-stats">
+                                <span>Risk: Low</span>
+                                <span>Expected Return: 8-12%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-small btn-primary">Add to Portfolio</button>
+                    </div>
+                    <div class="recommendation-card safe">
+                        <div class="rec-header">
+                            <h4>ITC Limited</h4>
+                            <span class="safety-badge">🛡️ Safe</span>
+                        </div>
+                        <div class="rec-price">₹420 per share</div>
+                        <div class="rec-info">
+                            <p>Defensive stock with good dividend yield</p>
+                            <div class="rec-stats">
+                                <span>Risk: Low</span>
+                                <span>Expected Return: 10-15%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-small btn-primary">Add to Portfolio</button>
+                    </div>`;
+            } else if (risk === 'medium') {
+                html += `
+                    <div class="recommendation-card moderate">
+                        <div class="rec-header">
+                            <h4>Reliance Industries</h4>
+                            <span class="safety-badge">⚖️ Moderate</span>
+                        </div>
+                        <div class="rec-price">₹2,450 per share</div>
+                        <div class="rec-info">
+                            <p>Large-cap stock with diversified business</p>
+                            <div class="rec-stats">
+                                <span>Risk: Medium</span>
+                                <span>Expected Return: 12-18%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-small btn-primary">Add to Portfolio</button>
+                    </div>
+                    <div class="recommendation-card moderate">
+                        <div class="rec-header">
+                            <h4>TCS</h4>
+                            <span class="safety-badge">⚖️ Moderate</span>
+                        </div>
+                        <div class="rec-price">₹3,200 per share</div>
+                        <div class="rec-info">
+                            <p>Leading IT services company with global presence</p>
+                            <div class="rec-stats">
+                                <span>Risk: Medium</span>
+                                <span>Expected Return: 15-20%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-small btn-primary">Add to Portfolio</button>
+                    </div>`;
+            } else {
+                html += `
+                    <div class="recommendation-card growth">
+                        <div class="rec-header">
+                            <h4>Adani Green Energy</h4>
+                            <span class="safety-badge">🚀 Growth</span>
+                        </div>
+                        <div class="rec-price">₹1,250 per share</div>
+                        <div class="rec-info">
+                            <p>High-growth renewable energy stock</p>
+                            <div class="rec-stats">
+                                <span>Risk: High</span>
+                                <span>Expected Return: 20-35%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-small btn-primary">Add to Portfolio</button>
+                    </div>
+                    <div class="recommendation-card growth">
+                        <div class="rec-header">
+                            <h4>Zomato</h4>
+                            <span class="safety-badge">🚀 Growth</span>
+                        </div>
+                        <div class="rec-price">₹180 per share</div>
+                        <div class="rec-info">
+                            <p>Fast-growing food delivery platform</p>
+                            <div class="rec-stats">
+                                <span>Risk: High</span>
+                                <span>Expected Return: 25-40%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-small btn-primary">Add to Portfolio</button>
+                    </div>`;
+            }
+            
+            html += '</div>';
+            
+            // Add explanation
+            html += `
+                <div class="recommendation-explanation">
+                    <h3>Why These Recommendations?</h3>
+                    <p>Based on your answers, our AI selected stocks that match your risk profile and investment goals. 
+                    ${risk === 'low' ? 'These are stable, dividend-paying companies suitable for conservative investors.' : 
+                      risk === 'medium' ? 'These are well-established companies with good growth potential.' : 
+                      'These are high-growth companies with significant upside potential but higher risk.'}</p>
+                </div>`;
+            
+            return html;
+        }
+    </script>
+</body>
+</html>

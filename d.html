@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMARTH - AI Internship Allocation Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React Libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel for JSX Transpilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        /* A little extra style to make sure fonts load nicely */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-serif {
+            font-family: 'Merriweather', serif;
+        }
+        /* Custom animation for the toast */
+        @keyframes toast-in {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-in-animation {
+            animation: toast-in 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- EXPANDED & DIVERSE MOCK DATA ---
+        const initialStudentData = [
+            { id: 1, name: 'Priya Sharma', email: 'priya.sharma@example.com', skills: ['Python', 'TensorFlow', 'Scikit-learn', 'SQL'], locationPreference: 'New Delhi', fromAspirationalDistrict: true, pastParticipation: false, applicationStatus: 'SUBMITTED', profileCompletion: 90, allocationResult: null },
+            { id: 2, name: 'Rohan Verma', email: 'rohan.verma@example.com', skills: ['Java', 'Spring Boot', 'MySQL', 'Docker'], locationPreference: 'Chennai', fromAspirationalDistrict: false, pastParticipation: true, applicationStatus: 'SUBMITTED', profileCompletion: 85, allocationResult: null },
+            { id: 3, name: 'Anjali Desai', email: 'anjali.desai@example.com', skills: ['Figma', 'Adobe XD', 'User Research', 'HTML'], locationPreference: 'Remote', fromAspirationalDistrict: false, pastParticipation: false, applicationStatus: 'SUBMITTED', profileCompletion: 95, allocationResult: null },
+            { id: 4, name: 'Vikram Singh', email: 'vikram.singh@example.com', skills: ['Python', 'R', 'SQL', 'Tableau'], locationPreference: 'New Delhi', fromAspirationalDistrict: false, pastParticipation: false, applicationStatus: 'SUBMITTED', profileCompletion: 80, allocationResult: null },
+            { id: 5, name: 'Sana Khan', email: 'sana.khan@example.com', skills: ['Networking', 'Cryptography', 'Linux', 'Python'], locationPreference: 'Bengaluru', fromAspirationalDistrict: true, pastParticipation: false, applicationStatus: 'SUBMITTED', profileCompletion: 88, allocationResult: null },
+            { id: 6, name: 'Amit Patel', email: 'amit.patel@example.com', skills: ['Economics', 'Excel', 'Research', 'Statistics'], locationPreference: 'Mumbai', fromAspirationalDistrict: false, pastParticipation: false, applicationStatus: 'SUBMITTED', profileCompletion: 75, allocationResult: null },
+            { id: 7, name: 'Neha Gupta', email: 'neha.gupta@example.com', skills: ['Java', 'Spring Boot', 'MySQL'], locationPreference: 'Chennai', fromAspirationalDistrict: true, pastParticipation: true, applicationStatus: 'SUBMITTED', profileCompletion: 92, allocationResult: null },
+            { id: 8, name: 'Karan Malhotra', email: 'karan.malhotra@example.com', skills: ['Figma', 'User Research'], locationPreference: 'Remote', fromAspirationalDistrict: false, pastParticipation: false, applicationStatus: 'SUBMITTED', profileCompletion: 81, allocationResult: null },
+        ];
+
+        const initialInternshipData = [
+            { id: 1, company: 'NITI Aayog', role: 'Data Science Intern', location: 'New Delhi', skills: ['Python', 'R', 'SQL', 'Tableau'], capacity: 2, filled: 0, logo: 'https://placehold.co/40x40/1e40af/ffffff?text=NA' },
+            { id: 2, company: 'Ministry of Electronics & IT', role: 'Cybersecurity Intern', location: 'Bengaluru', skills: ['Networking', 'Cryptography', 'Linux'], capacity: 1, filled: 0, logo: 'https://placehold.co/40x40/1e40af/ffffff?text=ME' },
+            { id: 3, company: 'Invest India', role: 'Market Research Analyst', location: 'Mumbai', skills: ['Economics', 'Excel', 'Research'], capacity: 1, filled: 0, logo: 'https://placehold.co/40x40/1e40af/ffffff?text=II' },
+            { id: 4, company: 'Ministry of Corporate Affairs', role: 'AI/ML Intern', location: 'New Delhi', skills: ['Python', 'TensorFlow', 'Scikit-learn'], capacity: 2, filled: 0, logo: 'https://placehold.co/40x40/1e40af/ffffff?text=MCA' },
+            { id: 5, company: 'Prasar Bharati', role: 'UX/UI Design Intern', location: 'Remote', skills: ['Figma', 'Adobe XD', 'User Research'], capacity: 2, filled: 0, logo: 'https://placehold.co/40x40/1e40af/ffffff?text=PB' },
+            { id: 6, company: 'Indian Railways', role: 'Software Development Intern', location: 'Chennai', skills: ['Java', 'Spring Boot', 'MySQL'], capacity: 2, filled: 0, logo: 'https://placehold.co/40x40/1e40af/ffffff?text=IR' },
+        ];
+        
+        const historicalData = [
+            { round: 'Q2 2025', allocated: 4500, acceptanceRate: 92, aspirationalPct: 18.5 },
+            { round: 'Q1 2025', allocated: 4350, acceptanceRate: 90, aspirationalPct: 17.1 },
+            { round: 'Q4 2024', allocated: 4400, acceptanceRate: 88, aspirationalPct: 15.2 },
+        ];
+
+
+        // --- SVG ICONS ---
+        const NationalEmblemIcon = ({ className }) => <svg className={className} width="40" height="52" viewBox="0 0 42 54" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 0L24.5 7.5H31.5L26 12L28 19.5L21 15L14 19.5L16 12L10.5 7.5H17.5L21 0Z" fill="#FB923C"/><path d="M21 22C32.0457 22 41 30.2825 41 40.5C41 43.1818 40.3551 45.7175 39.2315 48H2.76853C1.64493 45.7175 1 43.1818 1 40.5C1 30.2825 9.95431 22 21 22Z" fill="#1E40AF"/><path d="M21 54C21 54 28 48 41 48V46C28 46 21 54 21 54Z" fill="#1E40AF"/><path d="M21 54C21 54 14 48 1 48V46C14 46 21 54 21 54Z" fill="#1E40AF"/></svg>;
+        const BriefcaseIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>;
+        const UserIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>;
+        const FileTextIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>;
+        const LogOutIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>;
+        const CheckCircleIcon = ({className}) => <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>;
+        const TargetIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>;
+        const SearchIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>;
+        const LightbulbIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6v-2.29a3 3 0 0 0-1-2.12V10a5 5 0 0 0-10 0v3.59a3 3 0 0 0-1 2.12V18h6Z"></path><path d="M12 18v4"></path><path d="M8.29 7.29A4 4 0 0 1 12 5a4 4 0 0 1 5 5v1"></path></svg>;
+        const BellIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>;
+        const ArrowRightIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>;
+        const UsersIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
+        const PlayCircleIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>;
+        const LoaderIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-spin"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>;
+        const InfoIcon = ({className}) => <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>;
+        const SlidersIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>;
+        const TrendingUpIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>;
+        const HistoryIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>;
+        
+        // --- UI COMPONENTS ---
+        const Toast = ({ message, type }) => {
+            const colors = { success: 'bg-green-100 border-green-500 text-green-900', info: 'bg-blue-100 border-blue-500 text-blue-900', };
+            const icons = { success: <CheckCircleIcon className="w-6 h-6 text-green-500" />, info: <InfoIcon className="w-6 h-6 text-blue-500" />, }
+            return ( <div className={`fixed bottom-10 right-10 p-4 rounded-lg shadow-2xl border-l-4 flex items-center gap-4 toast-in-animation ${colors[type]}`}><p className="font-semibold">{message}</p></div> );
+        };
+
+        const LandingPage = ({ setPage }) => ( <div className="min-h-screen bg-white text-slate-800 font-sans"><div className="w-full h-1.5 bg-gradient-to-r from-orange-500 via-white to-green-500"></div><header className="container mx-auto px-6 py-4 flex justify-between items-center border-b border-slate-200"><div className="flex items-center gap-4"><NationalEmblemIcon className="h-12 w-auto" /><div><h1 className="text-2xl font-bold text-blue-800 tracking-wider">SAMARTH</h1><p className="text-sm text-slate-600 font-semibold">Ministry of Corporate Affairs</p></div></div><div><button onClick={() => setPage('login')} className="text-blue-800 font-bold mr-6 hover:underline transition">Log In</button><button onClick={() => setPage('signup')} className="bg-blue-800 text-white font-bold px-5 py-2.5 rounded-md shadow-lg hover:bg-blue-700 transition">Register</button></div></header><main className="container mx-auto px-6 py-20 md:py-32 text-center"><h2 className="text-5xl md:text-7xl font-bold text-slate-900 leading-tight font-serif">Opportunity for All.</h2><p className="mt-6 text-lg text-slate-600 max-w-3xl mx-auto">SAMARTH is the nation's premier AI-driven platform, ensuring a fair, transparent, and efficient allocation of internships to build the workforce of tomorrow.</p><button onClick={() => setPage('signup')} className="mt-10 bg-orange-500 text-white font-bold px-8 py-4 rounded-md shadow-2xl shadow-orange-500/30 hover:bg-orange-600 transition transform hover:scale-105 flex items-center mx-auto gap-2"><span>Apply for the Internship Scheme</span> <ArrowRightIcon/></button></main><footer className="text-center py-8 text-slate-600 border-t border-slate-200 bg-slate-50 relative">© 2025 Government of India | All Rights Reserved</footer></div>);
+
+        const AuthPage = ({ setPage, isLogin = false, handleLogin, students }) => { const handleSubmit = (e) => { e.preventDefault(); const formData = new FormData(e.target); const email = formData.get('email'); if (email.includes('admin@gov.in')) { handleLogin({ name: 'Admin', email: email, isAdmin: true }); return; } let userData; if (isLogin) { userData = students.find(s => s.email === email); if (!userData) { alert('No student found with this email.'); return; } } else { const name = formData.get('name'); const firstInitial = name.split(' ')[0]?.[0] || 'U'; const lastInitial = name.split(' ')[1]?.[0] || ''; userData = { id: students.length + 1, name: name, email: email, profilePhoto: `https://placehold.co/100x100/E2E8F0/4A5568?text=${firstInitial}${lastInitial}`, applicationStatus: 'NOT_STARTED', skills: [], locationPreference: '', fromAspirationalDistrict: Math.random() < 0.3, pastParticipation: false, profileCompletion: 10, allocationResult: null, }; } handleLogin(userData); }; return ( <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4 font-sans"><div className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg border border-slate-200"><div className="flex justify-center mb-4"><NationalEmblemIcon /></div><h1 className="text-3xl font-bold text-slate-800 text-center mb-2">SAMARTH Portal</h1><h2 className="text-lg text-slate-500 text-center mb-8">{isLogin ? 'Sign in to your account' : 'Create a new account'}</h2><form onSubmit={handleSubmit}>{!isLogin && <div className="mb-4"><label className="block text-slate-700 font-semibold mb-2" htmlFor="name">Full Name</label><input className="w-full px-4 py-3 bg-slate-100 border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" type="text" id="name" name="name" placeholder="Priya Sharma" required /></div>}<div className="mb-4"><label className="block text-slate-700 font-semibold mb-2" htmlFor="email">Email Address</label><input className="w-full px-4 py-3 bg-slate-100 border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" type="email" id="email" name="email" placeholder="priya.sharma@example.com" required /></div><div className="mb-6"><label className="block text-slate-700 font-semibold mb-2" htmlFor="password">Password</label><input className="w-full px-4 py-3 bg-slate-100 border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" type="password" id="password" name="password" placeholder="••••••••" required /></div><button type="submit" className="w-full bg-blue-800 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-lg hover:shadow-blue-800/40">{isLogin ? 'Log In' : 'Sign Up'}</button></form><p className="text-center text-slate-600 mt-6">{isLogin ? "Don't have an account? " : "Already have an account? "}<button onClick={() => setPage(isLogin ? 'signup' : 'login')} className="text-blue-800 font-semibold hover:underline">{isLogin ? 'Sign Up' : 'Log In'}</button></p></div></div> ); };
+        
+        const DashboardLayout = ({ children, user, setPage, activeTab, handleLogout }) => { const navItems = user.isAdmin ? [ { name: 'Admin Dashboard', icon: <BriefcaseIcon />, page: 'adminDashboard' } ] : [ { name: 'Dashboard', icon: <BriefcaseIcon />, page: 'studentDashboard' }, { name: 'Internships', icon: <LightbulbIcon />, page: 'internships' }, { name: 'My Application', icon: <FileTextIcon />, page: 'applicationForm' }, { name: 'My Profile', icon: <UserIcon />, page: 'profile' }, ]; return ( <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row font-sans"><aside className="w-full md:w-72 bg-white border-b md:border-r border-slate-200 flex-shrink-0"><div className="px-6 py-4 border-b border-slate-200 flex items-center gap-4"><NationalEmblemIcon /><h1 className="text-xl font-bold text-blue-800 tracking-wider">SAMARTH</h1></div><div className="p-6 flex flex-col items-center text-center border-b border-slate-200"><img src={user.profilePhoto || `https://placehold.co/100x100/E2E8F0/4A5568?text=${user.name[0]}`} alt="Profile" className="w-24 h-24 rounded-full ring-4 ring-slate-200" /><h2 className="font-semibold text-slate-800 mt-4">{user.name}</h2><p className="text-sm text-slate-500">{user.email}</p></div><nav className="p-4"><ul>{navItems.map(item => (<li key={item.name}><button onClick={() => setPage(item.page)} className={`w-full flex items-center px-4 py-3 rounded-lg transition ${activeTab === item.page ? 'bg-blue-100 text-blue-800 font-bold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}>{item.icon}<span className="ml-3">{item.name}</span></button></li>))}</ul><div className="mt-8 pt-4 border-t border-slate-200 mx-4"><button onClick={handleLogout} className="w-full flex items-center px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100 transition"><LogOutIcon /><span className="ml-3">Log Out</span></button></div></nav></aside><main className="flex-1 bg-slate-50"><header className="hidden md:flex bg-white h-16 border-b border-slate-200 items-center justify-end px-8"><button className="relative text-slate-500 hover:text-slate-800"><BellIcon /><span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span></button></header><div className="p-4 sm:p-6 lg:p-10">{children}</div></main></div> ); };
+
+        const ProfileStrengthAnalysis = ({ user, internships }) => {
+            const topSkills = React.useMemo(() => {
+                const skillCounts = internships.flatMap(i => i.skills).reduce((acc, skill) => { acc[skill] = (acc[skill] || 0) + 1; return acc; }, {});
+                return Object.entries(skillCounts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(entry => entry[0]);
+            }, [internships]);
+            const missingSkills = topSkills.filter(skill => !user.skills.includes(skill));
+            return ( <div className="p-8 bg-white rounded-xl shadow-md border border-slate-200"><h2 className="text-2xl font-bold text-slate-800 flex items-center gap-2"><TrendingUpIcon /> Profile Strength & Career Insights</h2><p className="text-slate-600 mt-2">Based on current openings, here are the most in-demand skills. Consider adding them to your profile to improve your match potential.</p><div className="mt-6"><h3 className="font-bold text-slate-700">Top 5 In-Demand Skills:</h3><div className="flex flex-wrap gap-2 mt-2">{topSkills.map(skill => <span key={skill} className="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full">{skill}</span>)}</div></div>{missingSkills.length > 0 && (<div className="mt-6"><h3 className="font-bold text-red-700">Opportunities for Improvement:</h3><p className="text-slate-600 text-sm">You're missing the following high-demand skills:</p><div className="flex flex-wrap gap-2 mt-2">{missingSkills.map(skill => <span key={skill} className="bg-red-100 text-red-800 text-sm font-semibold px-3 py-1 rounded-full">{skill}</span>)}</div></div>)}</div> );
+        };
+
+        const StudentDashboard = ({ user, setPage, internships }) => (
+            <div>
+                <h1 className="text-4xl font-bold text-slate-800 font-serif">Welcome back, {user.name.split(' ')[0]}!</h1>
+                <p className="mt-1 text-slate-600 text-lg">Here is your application overview and personalized insights.</p>
+                {user.applicationStatus === 'ALLOCATED' || user.applicationStatus === 'WAITLISTED' ? <AllocationResult allocation={user.allocationResult} /> : (
+                    <div className="mt-8 grid lg:grid-cols-1 gap-8">
+                       <ProfileStrengthAnalysis user={user} internships={internships} />
+                        <div className="lg:col-span-2 p-8 bg-white rounded-xl shadow-md border border-slate-200">
+                            <h2 className="text-2xl font-bold text-slate-800">{user.applicationStatus === 'NOT_STARTED' ? 'Get Started on Your Application' : 'Application Status'}</h2>
+                            <p className="text-slate-600 mt-2">{user.applicationStatus === 'NOT_STARTED' ? 'Your journey begins here. Complete your application to be considered for the nation\'s top internship opportunities.' : 'Your application has been submitted and is awaiting the next allocation round.'}</p>
+                            {user.applicationStatus !== 'NOT_STARTED' && <div className="mt-6 w-full bg-slate-200 rounded-full h-4"><div className="bg-gradient-to-r from-blue-500 to-blue-700 h-4 rounded-full" style={{width: user.applicationStatus === 'SUBMITTED' ? '75%' : '25%'}}></div></div>}
+                            <p className="text-sm text-slate-500 mt-2 text-right font-semibold">STATUS: {user.applicationStatus.replace('_', ' ')}</p>
+                            {user.applicationStatus === 'NOT_STARTED' && <button onClick={() => setPage('applicationForm')} className="mt-6 bg-blue-800 text-white font-bold px-6 py-3 rounded-lg hover:bg-blue-700 transition">Start Application</button>}
+                        </div>
+                    </div>
+                )}
+            </div>
+        );
+
+        const AllocationResult = ({ allocation }) => { if (!allocation) { return ( <div className="mt-8"><div className="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-900 p-6 rounded-r-lg shadow-sm" role="alert"><p className="text-xl font-bold">Allocation Round Complete</p><p>We were not able to allocate an internship for you in this round. You have been placed on the waiting list and will be considered for future rounds.</p></div></div> ) } const ScoreBar = ({ label, score }) => (<div className="w-full"><div className="flex justify-between mb-1"><span className="text-base font-medium text-blue-700">{label}</span><span className="text-sm font-medium text-blue-700">{score.toFixed(0)}%</span></div><div className="w-full bg-slate-200 rounded-full h-2.5"><div className="bg-blue-600 h-2.5 rounded-full" style={{width: `${score}%`}}></div></div></div>); return ( <div className="mt-8"><div className="bg-green-100 border-l-4 border-green-500 text-green-900 p-6 rounded-r-lg shadow-sm" role="alert"><p className="text-xl font-bold">Congratulations! You have been allocated an internship.</p><p>Please review the details below and respond before the deadline.</p></div><div className="mt-8 bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden"><div className="p-8"><h2 className="text-base uppercase font-semibold text-slate-500 tracking-wider">Your Allocated Internship:</h2><p className="text-4xl font-bold text-blue-800 mt-2 font-serif">{allocation.internship.company}</p><p className="text-2xl text-slate-700">{allocation.internship.role}</p><p className="text-lg text-slate-500 mt-1">{allocation.internship.location}</p></div><div className="bg-slate-50 p-8 border-t border-slate-200"><h3 className="text-2xl font-bold text-slate-800 flex items-center font-serif"><TargetIcon className="text-slate-500" /> <span className="ml-3">Allocation Analysis (Explainable AI)</span></h3><p className="text-slate-600 mt-2 mb-8">This is the breakdown from our AI engine on why this is your optimal match. Your total match score is **{allocation.score.toFixed(0)}%**.</p><div className="space-y-6"><ScoreBar label="Skill Match" score={(allocation.reasoning.skillMatch / 50) * 100} /><ScoreBar label="Location Preference Match" score={(allocation.reasoning.locationMatch / 20) * 100} /><div><p className="font-medium text-blue-700">Other Factors</p><p className="text-sm text-slate-600">{allocation.reasoning.affirmativeActionBonus > 0 ? `A bonus was applied as you are from a designated aspirational district.` : ''} {allocation.reasoning.pastParticipationPenalty > 0 ? 'A penalty was applied due to past participation.' : 'You received a bonus for being a first-time applicant.'}</p></div></div></div><div className="p-6 bg-slate-100 border-t border-slate-200 flex justify-end gap-4"><button className="bg-slate-300 text-slate-800 font-bold px-6 py-3 rounded-lg hover:bg-slate-400 transition">Decline Offer</button><button className="bg-blue-800 text-white font-bold px-6 py-3 rounded-lg hover:bg-blue-700 transition">Accept & Proceed</button></div></div></div> ); };
+        const InternshipCard = ({ internship }) => ( <div className="bg-white p-6 rounded-xl shadow-md border border-slate-200 hover:shadow-lg hover:border-blue-500 transition-all duration-300 flex flex-col hover:-translate-y-1"><div className="flex items-center gap-4 mb-4"><img src={internship.logo} alt={`${internship.company} logo`} className="w-12 h-12 rounded-lg" /><div className="flex-1"><h3 className="text-xl font-bold text-slate-800">{internship.role}</h3><p className="text-slate-600 font-semibold">{internship.company}</p></div></div><p className="text-slate-500 text-sm mt-1">{internship.location}</p><p className="text-lg font-semibold text-slate-900 my-4">Stipend Not Disclosed</p><div className="flex flex-wrap gap-2 mb-6">{internship.skills.slice(0, 3).map(skill => <span key={skill} className="bg-slate-200 text-slate-700 text-sm font-medium px-3 py-1 rounded-md">{skill}</span>)}</div><button className="mt-auto w-full bg-blue-800 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">View Details</button></div>);
+        const InternshipsPage = () => { return ( <div><h1 className="text-4xl font-bold text-slate-800 font-serif">Internship Opportunities</h1><p className="mt-1 text-slate-600 text-lg">Browse, search, and filter all available national internships.</p><div className="mt-8 p-4 bg-white rounded-xl shadow-md border border-slate-200 flex flex-col sm:flex-row gap-4"><div className="relative flex-grow"><span className="absolute inset-y-0 left-0 flex items-center pl-4"><SearchIcon className="text-slate-400"/></span><input type="text" placeholder="Search by role, company, or skill..." className="w-full pl-12 pr-4 py-3 bg-slate-100 border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" /></div><button className="bg-white border-2 border-slate-300 text-slate-700 font-semibold px-6 py-2 rounded-lg hover:bg-slate-100 transition">Filters</button></div><div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8">{initialInternshipData.map(internship => <InternshipCard key={internship.id} internship={internship} />)}</div></div> ); };
+        const ApplicationForm = ({user, handleApplicationSubmit}) => { const handleSubmit = (e) => { e.preventDefault(); const formData = new FormData(e.target); const skills = formData.get('skills').split(',').map(s => s.trim()).filter(Boolean); const locationPreference = formData.get('locationPreference'); handleApplicationSubmit({ ...user, skills, locationPreference, applicationStatus: 'SUBMITTED', profileCompletion: 100, }); }; const InputField = ({ label, id, ...props }) => (<div><label htmlFor={id} className="block text-sm font-bold text-slate-700 mb-2">{label}{props.required && <span className="text-red-500">*</span>}</label><input id={id} name={id} {...props} className="w-full px-4 py-2 bg-slate-100 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" /></div>); const SelectField = ({ label, id, children, ...props }) => (<div><label htmlFor={id} className="block text-sm font-bold text-slate-700 mb-2">{label}{props.required && <span className="text-red-500">*</span>}</label><select id={id} name={id} {...props} className="w-full px-4 py-2 bg-slate-100 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600">{children}</select></div>); return ( <div><h1 className="text-4xl font-bold text-slate-800 font-serif">My Application</h1><p className="mt-1 text-slate-600 text-lg">A complete and accurate application is key to a successful match. Please review and submit.</p><div className="mt-8"><form onSubmit={handleSubmit}><div className="bg-white p-8 rounded-xl shadow-md border border-slate-200"><div className="grid md:grid-cols-1 gap-6"><InputField label="Full Name" id="fullName" type="text" defaultValue={user.name} required disabled className="bg-slate-200 cursor-not-allowed" /><InputField label="Email Address" id="email" type="email" defaultValue={user.email} required disabled className="bg-slate-200 cursor-not-allowed" /><InputField label="Skills (comma-separated)" id="skills" type="text" defaultValue={user.skills.join(', ')} placeholder="Python, Java, SQL" required /><SelectField label="Location Preference" id="locationPreference" defaultValue={user.locationPreference} required><option value="">Select Preferred Location</option><option value="New Delhi">New Delhi</option><option value="Bengaluru">Bengaluru</option><option value="Mumbai">Mumbai</option><option value="Chennai">Chennai</option><option value="Remote">Remote</option></SelectField></div><div className="pt-6 mt-8 flex justify-end items-center border-t border-slate-200"><button type="submit" className="bg-blue-800 text-white font-bold px-6 py-3 rounded-lg hover:bg-blue-700 transition">Update & Submit Application</button></div></div></form></div></div> ); };
+        const ProfilePage = ({ user, handleProfileUpdate }) => { const handleSubmit = (e) => { e.preventDefault(); const formData = new FormData(e.target); const name = formData.get('name'); handleProfileUpdate({ ...user, name, }); }; return (<div><h1 className="text-4xl font-bold text-slate-800 font-serif">My Profile</h1><p className="mt-1 text-slate-600 text-lg">Update your personal information below.</p><div className="mt-8"><form onSubmit={handleSubmit}><div className="bg-white p-8 rounded-xl shadow-md border border-slate-200"><div className="grid md:grid-cols-1 gap-6"><div className="mb-4"><label className="block text-slate-700 font-semibold mb-2" htmlFor="name">Full Name</label><input className="w-full max-w-lg px-4 py-3 bg-slate-100 border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" type="text" id="name" name="name" defaultValue={user.name} required /></div><div className="mb-4"><label className="block text-slate-700 font-semibold mb-2" htmlFor="email">Email Address</label><input className="w-full max-w-lg px-4 py-3 bg-slate-200 border-slate-200 rounded-lg cursor-not-allowed" type="email" id="email" name="email" defaultValue={user.email} required disabled /></div></div><div className="pt-6 mt-8 flex justify-start items-center border-t border-slate-200"><button type="submit" className="bg-blue-800 text-white font-bold px-6 py-3 rounded-lg hover:bg-blue-700 transition">Save Changes</button></div></div></form></div></div>) };
+        
+        const AdminDashboard = ({ students, internships, runAllocation, isAllocating, allocationResults }) => {
+            const [adminPage, setAdminPage] = React.useState('control'); // control | history
+            const [quotaTarget, setQuotaTarget] = React.useState(20);
+            const [simulationResults, setSimulationResults] = React.useState(null);
+            const [isSimulating, setIsSimulating] = React.useState(false);
+
+            const runSimulation = () => {
+                setIsSimulating(true);
+                setTimeout(() => {
+                    const simStudents = runAllocationEngine(students, internships, { quota: quotaTarget });
+                    const totalAllocated = simStudents.filter(s => s.applicationStatus === 'ALLOCATED').length;
+                    const aspirationalAllocated = simStudents.filter(s => s.applicationStatus === 'ALLOCATED' && s.fromAspirationalDistrict).length;
+                    const actualPercentage = totalAllocated > 0 ? (aspirationalAllocated / totalAllocated) * 100 : 0;
+                    
+                    setSimulationResults({
+                        target: quotaTarget,
+                        actual: actualPercentage,
+                        aspirationalCount: aspirationalAllocated,
+                        totalCount: totalAllocated,
+                    });
+                    setIsSimulating(false);
+                }, 1500);
+            };
+            
+            const allocatedCount = students.filter(s => s.applicationStatus === 'ALLOCATED').length; 
+            const submittedCount = students.filter(s => s.applicationStatus === 'SUBMITTED').length; 
+
+            return (
+                 <div>
+                    <h1 className="text-4xl font-bold text-slate-800 font-serif">Admin Dashboard</h1>
+                    <p className="mt-1 text-slate-600 text-lg">Oversee, manage, and analyze the internship allocation process.</p>
+                    
+                    <div className="mt-8 border-b border-slate-300">
+                        <nav className="-mb-px flex space-x-8" aria-label="Tabs">
+                            <button onClick={() => setAdminPage('control')} className={`${adminPage === 'control' ? 'border-blue-500 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2`}><SlidersIcon/> Control & Simulation</button>
+                            <button onClick={() => setAdminPage('history')} className={`${adminPage === 'history' ? 'border-blue-500 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2`}><HistoryIcon /> Performance History</button>
+                        </nav>
+                    </div>
+
+                    {adminPage === 'control' && (
+                        <div className="mt-8">
+                             <div className="p-8 bg-white rounded-xl shadow-md border border-slate-200">
+                                <h2 className="text-2xl font-bold text-slate-800">Official Allocation Control</h2>
+                                <p className="text-slate-600 mt-2">There are <span className="font-bold">{submittedCount}</span> students awaiting allocation. This will run the official allocation using the default policy settings.</p>
+                                <button onClick={() => runAllocation()} disabled={submittedCount === 0 || isAllocating} className="mt-6 bg-blue-800 text-white font-bold px-6 py-3 rounded-lg hover:bg-blue-700 transition flex items-center gap-2 disabled:bg-slate-400 disabled:cursor-not-allowed">{isAllocating ? <><LoaderIcon /> Processing...</> : <><PlayCircleIcon /> Run Official Allocation</>}</button>
+                            </div>
+
+                            <div className="mt-8 p-8 bg-white rounded-xl shadow-md border border-slate-200">
+                                <h2 className="text-2xl font-bold text-slate-800 flex items-center gap-2"><SlidersIcon /> Policy & Representation Dashboard</h2>
+                                <p className="text-slate-600 mt-2">Simulate how changing social equity policies will impact allocation outcomes before finalizing them.</p>
+                                <div className="mt-6"><label htmlFor="quota-slider" className="block mb-2 text-sm font-medium text-slate-900">Target for Aspirational Districts: <span className="font-bold text-blue-800 text-lg">{quotaTarget}%</span></label><input id="quota-slider" type="range" min="0" max="50" value={quotaTarget} onChange={e => setQuotaTarget(parseInt(e.target.value))} className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" /></div>
+                                <button onClick={runSimulation} disabled={submittedCount === 0 || isSimulating} className="mt-6 bg-orange-500 text-white font-bold px-6 py-3 rounded-lg hover:bg-orange-600 transition flex items-center gap-2 disabled:bg-slate-400 disabled:cursor-not-allowed">{isSimulating ? <><LoaderIcon /> Simulating...</> : <>Run Simulation</>}</button>
+                                
+                                {simulationResults && ( <div className="mt-8 pt-6 border-t border-slate-200"><h3 className="text-xl font-bold text-slate-800">Simulation Impact Analysis</h3><div className="mt-4 grid md:grid-cols-2 gap-4 text-center"><div className="bg-slate-100 p-4 rounded-lg"><p className="text-sm font-semibold text-slate-600">TARGET QUOTA</p><p className="text-3xl font-bold text-blue-800">{simulationResults.target.toFixed(1)}%</p></div><div className={`p-4 rounded-lg ${simulationResults.actual >= simulationResults.target ? 'bg-green-100' : 'bg-red-100'}`}><p className={`text-sm font-semibold ${simulationResults.actual >= simulationResults.target ? 'text-green-800' : 'text-red-800'}`}>ACTUAL REPRESENTATION</p><p className={`text-3xl font-bold ${simulationResults.actual >= simulationResults.target ? 'text-green-800' : 'text-red-800'}`}>{simulationResults.actual.toFixed(1)}%</p></div></div><p className="text-center mt-4 text-slate-600">Result: {simulationResults.aspirationalCount} out of {simulationResults.totalCount} allocated interns were from aspirational districts.</p></div>)}
+                            </div>
+                            
+                            {allocationResults.length > 0 && (<div className="mt-8 bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden"><div className="p-8"><h2 className="text-2xl font-bold text-slate-800">Official Allocation Results</h2></div><ResultsTable results={allocationResults} /></div>)}
+                        </div>
+                    )}
+
+                    {adminPage === 'history' && (
+                        <div className="mt-8 p-8 bg-white rounded-xl shadow-md border border-slate-200">
+                             <h2 className="text-2xl font-bold text-slate-800">Historical Performance</h2>
+                             <p className="text-slate-600 mt-2">Track the performance and key metrics of the PM Internship Scheme over previous allocation rounds.</p>
+                             <div className="mt-6 overflow-x-auto">
+                                <table className="w-full text-sm text-left text-slate-500">
+                                    <thead className="text-xs text-slate-700 uppercase bg-slate-100"><tr><th scope="col" className="px-6 py-3">Allocation Round</th><th scope="col" className="px-6 py-3">Total Allocated</th><th scope="col" className="px-6 py-3">Acceptance Rate</th><th scope="col" className="px-6 py-3">Aspirational District %</th></tr></thead>
+                                    <tbody>
+                                        {historicalData.map(row => (
+                                            <tr key={row.round} className="bg-white border-b hover:bg-slate-50">
+                                                <th scope="row" className="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">{row.round}</th>
+                                                <td className="px-6 py-4">{row.allocated.toLocaleString()}</td>
+                                                <td className="px-6 py-4">{row.acceptanceRate}%</td>
+                                                <td className="px-6 py-4">{row.aspirationalPct}%</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                             </div>
+                        </div>
+                    )}
+                 </div>
+            )
+        };
+        
+        const ResultsTable = ({ results }) => ( <div className="overflow-x-auto"><table className="w-full text-sm text-left text-slate-500"><thead className="text-xs text-slate-700 uppercase bg-slate-100"><tr><th scope="col" className="px-6 py-3">Student Name</th><th scope="col" className="px-6 py-3">Allocated Internship</th><th scope="col" className="px-6 py-3">Company</th><th scope="col" className="px-6 py-3">Match Score</th></tr></thead><tbody>{results.map(res => <tr key={res.student.id} className="bg-white border-b hover:bg-slate-50"><th scope="row" className="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">{res.student.name}</th><td className="px-6 py-4">{res.internship.role}</td><td className="px-6 py-4">{res.internship.company}</td><td className="px-6 py-4 font-bold">{res.score.toFixed(0)}%</td></tr>)}</tbody></table></div> );
+
+        // --- AI ALLOCATION ENGINE (SIMULATION) ---
+        const runAllocationEngine = (students, internships, policy = { quota: null }) => {
+            const calculateScore = (student, internship) => {
+                let score = 0;
+                let reasoning = { skillMatch: 0, locationMatch: 0, affirmativeActionBonus: 0, pastParticipationPenalty: 0 };
+                // Skill Match (Max 50 points)
+                const commonSkills = student.skills.filter(skill => internship.skills.includes(skill));
+                const skillMatchScore = internship.skills.length > 0 ? (commonSkills.length / internship.skills.length) * 50 : 0;
+                score += skillMatchScore;
+                reasoning.skillMatch = skillMatchScore;
+                // Location Preference (Max 20 points)
+                if (student.locationPreference === internship.location) { score += 20; reasoning.locationMatch = 20; }
+                // Affirmative Action (Max 20 points)
+                if (student.fromAspirationalDistrict) { score += 20; reasoning.affirmativeActionBonus = 20; }
+                // Past Participation (Max 10 points bonus for first-timers)
+                if (!student.pastParticipation) { score += 10; } 
+                else { reasoning.pastParticipationPenalty = 10; }
+                
+                return { score, reasoning, student, internship };
+            };
+            
+            let submittedStudents = students.filter(s => s.applicationStatus === 'SUBMITTED');
+            let availableInternships = JSON.parse(JSON.stringify(internships.map(i => ({...i, filled: 0}))));
+            let allocations = [];
+            const matchedStudentIds = new Set();
+
+            if (policy.quota) {
+                const totalCapacity = availableInternships.reduce((acc, i) => acc + i.capacity, 0);
+                const targetQuotaCount = Math.floor(totalCapacity * (policy.quota / 100));
+                let aspirationalStudents = submittedStudents.filter(s => s.fromAspirationalDistrict);
+                
+                aspirationalStudents.forEach(student => {
+                    let bestOption = null;
+                    availableInternships.forEach(internship => {
+                        const { score, reasoning } = calculateScore(student, internship);
+                        if (!bestOption || score > bestOption.score) { bestOption = { score, reasoning, student, internship }; }
+                    });
+                    if (bestOption) student.bestOption = bestOption;
+                });
+                aspirationalStudents.sort((a,b) => (b.bestOption?.score || 0) - (a.bestOption?.score || 0));
+
+                let quotaFilled = 0;
+                for (const student of aspirationalStudents) {
+                    if (quotaFilled >= targetQuotaCount) break;
+                    const internship = availableInternships.find(i => i.id === student.bestOption.internship.id);
+                    if (internship && internship.filled < internship.capacity) {
+                         allocations.push({ studentId: student.id, internshipId: internship.id, score: student.bestOption.score, reasoning: student.bestOption.reasoning });
+                         matchedStudentIds.add(student.id);
+                         internship.filled++;
+                         quotaFilled++;
+                    }
+                }
+            }
+
+            const remainingStudents = submittedStudents.filter(s => !matchedStudentIds.has(s.id));
+            let rankedPreferences = [];
+            remainingStudents.forEach(student => { availableInternships.forEach(internship => { rankedPreferences.push(calculateScore(student, internship)); }); });
+            rankedPreferences.sort((a, b) => b.score - a.score);
+
+            for (const pref of rankedPreferences) {
+                const internship = availableInternships.find(i => i.id === pref.internship.id);
+                 if (internship && internship.filled < internship.capacity && !matchedStudentIds.has(pref.student.id)) {
+                    allocations.push({ studentId: pref.student.id, internshipId: internship.id, score: pref.score, reasoning: pref.reasoning });
+                    matchedStudentIds.add(pref.student.id);
+                    internship.filled++;
+                }
+            }
+            
+            const updatedStudents = students.map(student => {
+                const allocation = allocations.find(a => a.studentId === student.id);
+                if (allocation) { return { ...student, applicationStatus: 'ALLOCATED', allocationResult: { ...allocation, internship: internships.find(i => i.id === allocation.internshipId) } }; }
+                if (student.applicationStatus === 'SUBMITTED') { return { ...student, applicationStatus: 'WAITLISTED', allocationResult: null }; }
+                return student;
+            });
+            return updatedStudents;
+        };
+        
+        // --- MAIN APP COMPONENT ---
+        function App() {
+            const [page, setPage] = React.useState('landing'); 
+            const [currentUser, setCurrentUser] = React.useState(null);
+            const [students, setStudents] = React.useState(initialStudentData);
+            const [internships, setInternships] = React.useState(initialInternshipData);
+            const [toast, setToast] = React.useState(null);
+            const [isAllocating, setIsAllocating] = React.useState(false);
+            const [allocationResults, setAllocationResults] = React.useState([]);
+
+            const showToast = (message, type = 'info') => { setToast({ message, type }); setTimeout(() => setToast(null), 3000); };
+            const handleLogin = (userData) => { if (userData.isAdmin) { setCurrentUser(userData); setPage('adminDashboard'); return; } if (!students.some(s => s.id === userData.id)) { setStudents(prevStudents => [...prevStudents, userData]); } const userToLogin = students.find(s => s.email === userData.email) || userData; setCurrentUser(userToLogin); setPage('studentDashboard'); };
+            const handleLogout = () => { setCurrentUser(null); setPage('landing'); setAllocationResults([]); };
+            const handleApplicationSubmit = (updatedUser) => { const newStudents = students.map(s => s.id === updatedUser.id ? updatedUser : s); setStudents(newStudents); setCurrentUser(updatedUser); showToast('Application Submitted Successfully!', 'success'); };
+            const handleProfileUpdate = (updatedUser) => { const newStudents = students.map(s => s.id === updatedUser.id ? updatedUser : s); setStudents(newStudents); setCurrentUser(updatedUser); showToast('Profile Updated Successfully!', 'success'); };
+            
+            const runAllocation = () => {
+                setIsAllocating(true);
+                setAllocationResults([]);
+                showToast('AI Allocation Engine is running...', 'info');
+                setTimeout(() => {
+                    const updatedStudents = runAllocationEngine(students, internships);
+                    setStudents(updatedStudents);
+                    const results = updatedStudents.filter(s => s.applicationStatus === 'ALLOCATED').map(s => ({ student: s, internship: s.allocationResult.internship, score: s.allocationResult.score }));
+                    setAllocationResults(results);
+                    setIsAllocating(false);
+                    showToast('Allocation Complete!', 'success');
+                }, 2000);
+            };
+            
+            React.useEffect(() => { if (currentUser && !currentUser.isAdmin) { const refreshedUser = students.find(s => s.id === currentUser.id); if (refreshedUser) { setCurrentUser(refreshedUser); } } }, [students]);
+
+            const renderContent = () => {
+                if (currentUser) {
+                    if(currentUser.isAdmin) {
+                        return (<DashboardLayout user={currentUser} setPage={setPage} activeTab={page} handleLogout={handleLogout}><AdminDashboard students={students} internships={internships} runAllocation={runAllocation} isAllocating={isAllocating} allocationResults={allocationResults}/></DashboardLayout>);
+                    }
+                    switch(page) {
+                        case 'studentDashboard': return <DashboardLayout user={currentUser} setPage={setPage} activeTab={page} handleLogout={handleLogout}><StudentDashboard user={currentUser} setPage={setPage} internships={internships} /></DashboardLayout>;
+                        case 'internships': return <DashboardLayout user={currentUser} setPage={setPage} activeTab={page} handleLogout={handleLogout}><InternshipsPage /></DashboardLayout>;
+                        case 'applicationForm': return <DashboardLayout user={currentUser} setPage={setPage} activeTab={page} handleLogout={handleLogout}><ApplicationForm user={currentUser} handleApplicationSubmit={handleApplicationSubmit} /></DashboardLayout>;
+                        case 'profile': return <DashboardLayout user={currentUser} setPage={setPage} activeTab={page} handleLogout={handleLogout}><ProfilePage user={currentUser} handleProfileUpdate={handleProfileUpdate} /></DashboardLayout>;
+                        default: setPage('studentDashboard'); return null;
+                    }
+                }
+                switch (page) {
+                    case 'login': return <AuthPage setPage={setPage} isLogin handleLogin={handleLogin} students={students} />;
+                    case 'signup': return <AuthPage setPage={setPage} handleLogin={handleLogin} students={students} />;
+                    default: return <LandingPage setPage={setPage} />;
+                }
+            };
+            
+            return ( <div>{renderContent()}{toast && <Toast message={toast.message} type={toast.type} />}</div> );
+        }
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Predictions - Stock Savvy</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><h2>📈 Stock Savvy</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="smartstart.html" class="nav-link">Smart Start</a></li>
+                <li><a href="predictions.html" class="nav-link active">Predictions</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Predictions Header -->
+    <section class="predictions-header">
+        <div class="container">
+            <h1>AI Stock Predictions 🤖</h1>
+            <p>Advanced machine learning predictions with confidence scores</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All Stocks</button>
+                <button class="filter-tab" data-filter="buy">Buy Signals</button>
+                <button class="filter-tab" data-filter="sell">Sell Signals</button>
+                <button class="filter-tab" data-filter="hold">Hold</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Predictions Grid -->
+    <section class="predictions-grid">
+        <div class="container">
+            <div class="predictions-list">
+                <!-- Buy Predictions -->
+                <div class="prediction-card buy" data-category="buy">
+                    <div class="prediction-header">
+                        <div class="stock-info">
+                            <h3>RELIANCE</h3>
+                            <span class="stock-name">Reliance Industries Ltd</span>
+                        </div>
+                        <div class="stock-price">
+                            <span class="current-price">₹2,450</span>
+                            <span class="price-change positive">+2.3%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-body">
+                        <div class="prediction-signal">
+                            <span class="signal buy">🔥 STRONG BUY</span>
+                            <div class="confidence-score">
+                                <span>AI Confidence: 92%</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-details">
+                            <div class="target-price">
+                                <span>Target Price: ₹2,680</span>
+                                <span class="potential-return">+9.4% potential</span>
+                            </div>
+                            <div class="time-frame">Expected in 1-3 months</div>
+                        </div>
+                        
+                        <div class="prediction-reasons">
+                            <h4>Why Buy?</h4>
+                            <ul>
+                                <li>Strong quarterly earnings growth</li>
+                                <li>Positive market sentiment</li>
+                                <li>Technical indicators show upward trend</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-actions">
+                        <button class="btn btn-primary">Add to Portfolio</button>
+                        <button class="btn btn-outline">View Analysis</button>
+                    </div>
+                </div>
+
+                <!-- Another Buy Prediction -->
+                <div class="prediction-card buy" data-category="buy">
+                    <div class="prediction-header">
+                        <div class="stock-info">
+                            <h3>TCS</h3>
+                            <span class="stock-name">Tata Consultancy Services</span>
+                        </div>
+                        <div class="stock-price">
+                            <span class="current-price">₹3,200</span>
+                            <span class="price-change positive">+1.8%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-body">
+                        <div class="prediction-signal">
+                            <span class="signal buy">📈 BUY</span>
+                            <div class="confidence-score">
+                                <span>AI Confidence: 89%</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 89%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-details">
+                            <div class="target-price">
+                                <span>Target Price: ₹3,520</span>
+                                <span class="potential-return">+10.0% potential</span>
+                            </div>
+                            <div class="time-frame">Expected in 2-4 months</div>
+                        </div>
+                        
+                        <div class="prediction-reasons">
+                            <h4>Why Buy?</h4>
+                            <ul>
+                                <li>Strong IT sector outlook</li>
+                                <li>Consistent dividend payments</li>
+                                <li>Global expansion opportunities</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-actions">
+                        <button class="btn btn-primary">Add to Portfolio</button>
+                        <button class="btn btn-outline">View Analysis</button>
+                    </div>
+                </div>
+
+                <!-- Hold Prediction -->
+                <div class="prediction-card hold" data-category="hold">
+                    <div class="prediction-header">
+                        <div class="stock-info">
+                            <h3>HDFC BANK</h3>
+                            <span class="stock-name">HDFC Bank Limited</span>
+                        </div>
+                        <div class="stock-price">
+                            <span class="current-price">₹1,680</span>
+                            <span class="price-change negative">-0.5%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-body">
+                        <div class="prediction-signal">
+                            <span class="signal hold">⏸️ HOLD</span>
+                            <div class="confidence-score">
+                                <span>AI Confidence: 75%</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-details">
+                            <div class="target-price">
+                                <span>Target Price: ₹1,750</span>
+                                <span class="potential-return">+4.2% potential</span>
+                            </div>
+                            <div class="time-frame">Expected in 3-6 months</div>
+                        </div>
+                        
+                        <div class="prediction-reasons">
+                            <h4>Why Hold?</h4>
+                            <ul>
+                                <li>Stable banking fundamentals</li>
+                                <li>Waiting for clearer market direction</li>
+                                <li>Good dividend yield for long-term</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-actions">
+                        <button class="btn btn-outline">Monitor</button>
+                        <button class="btn btn-outline">View Analysis</button>
+                    </div>
+                </div>
+
+                <!-- Sell Prediction -->
+                <div class="prediction-card sell" data-category="sell">
+                    <div class="prediction-header">
+                        <div class="stock-info">
+                            <h3>PAYTM</h3>
+                            <span class="stock-name">One 97 Communications</span>
+                        </div>
+                        <div class="stock-price">
+                            <span class="current-price">₹380</span>
+                            <span class="price-change negative">-3.2%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-body">
+                        <div class="prediction-signal">
+                            <span class="signal sell">⚠️ SELL</span>
+                            <div class="confidence-score">
+                                <span>AI Confidence: 82%</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 82%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-details">
+                            <div class="target-price">
+                                <span>Target Price: ₹320</span>
+                                <span class="potential-return">-15.8% risk</span>
+                            </div>
+                            <div class="time-frame">Expected in 1-2 months</div>
+                        </div>
+                        
+                        <div class="prediction-reasons">
+                            <h4>Why Sell?</h4>
+                            <ul>
+                                <li>Regulatory concerns affecting business</li>
+                                <li>Declining user metrics</li>
+                                <li>Technical indicators show downtrend</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-actions">
+                        <button class="btn btn-danger">Consider Selling</button>
+                        <button class="btn btn-outline">View Analysis</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Performance -->
+    <section class="model-performance">
+        <div class="container">
+            <h2>AI Model Performance</h2>
+            <div class="performance-stats">
+                <div class="stat-card">
+                    <h3>Accuracy Rate</h3>
+                    <div class="stat-value">87.3%</div>
+                    <small>Last 30 days</small>
+                </div>
+                <div class="stat-card">
+                    <h3>Successful Predictions</h3>
+                    <div class="stat-value">234</div>
+                    <small>Out of 268 predictions</small>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Return</h3>
+                    <div class="stat-value positive">+12.4%</div>
+                    <small>Following our recommendations</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/scripts.js"></script>
+    <script>
+        // Filter functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const cards = document.querySelectorAll('.prediction-card');
+                
+                cards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Portfolio - Stock Savvy</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><h2>📈 Stock Savvy</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+                <li><a href="smartstart.html" class="nav-link">Smart Start</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Portfolio Header -->
+    <section class="portfolio-header">
+        <div class="container">
+            <h1>My Virtual Portfolio 💼</h1>
+            <p>Practice trading risk-free with virtual money</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Summary -->
+    <section class="portfolio-summary">
+        <div class="container">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Total Balance</h3>
+                    <div class="balance-amount">₹1,00,000</div>
+                    <small>Virtual Money</small>
+                </div>
+                <div class="summary-card">
+                    <h3>Invested Amount</h3>
+                    <div class="invested-amount">₹45,200</div>
+                    <small>54.8% of portfolio</small>
+                </div>
+                <div class="summary-card">
+                    <h3>Available Cash</h3>
+                    <div class="cash-amount">₹54,800</div>
+                    <small>Ready to invest</small>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Profit/Loss</h3>
+                    <div class="profit-amount positive">+₹2,850</div>
+                    <small class="positive">+6.7% return</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Holdings -->
+    <section class="holdings">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Holdings</h2>
+                <button class="btn btn-primary" onclick="showAddStockModal()">Add Stock</button>
+            </div>
+            
+            <div class="holdings-table">
+                <div class="table-header">
+                    <div>Stock</div>
+                    <div>Quantity</div>
+                    <div>Avg Price</div>
+                    <div>Current Price</div>
+                    <div>P&L</div>
+                    <div>Actions</div>
+                </div>
+                
+                <div class="stock-row">
+                    <div class="stock-info">
+                        <strong>RELIANCE</strong>
+                        <small>Reliance Industries</small>
+                    </div>
+                    <div class="quantity">10</div>
+                    <div class="avg-price">₹2,400</div>
+                    <div class="current-price">₹2,450</div>
+                    <div class="pnl positive">+₹500 (2.1%)</div>
+                    <div class="actions">
+                        <button class="btn btn-small btn-outline">Buy More</button>
+                        <button class="btn btn-small btn-danger">Sell</button>
+                    </div>
+                </div>
+                
+                <div class="stock-row">
+                    <div class="stock-info">
+                        <strong>TCS</strong>
+                        <small>Tata Consultancy Services</small>
+                    </div>
+                    <div class="quantity">5</div>
+                    <div class="avg-price">₹3,150</div>
+                    <div class="current-price">₹3,200</div>
+                    <div class="pnl positive">+₹250 (1.6%)</div>
+                    <div class="actions">
+                        <button class="btn btn-small btn-outline">Buy More</button>
+                        <button class="btn btn-small btn-danger">Sell</button>
+                    </div>
+                </div>
+                
+                <div class="stock-row">
+                    <div class="stock-info">
+                        <strong>HDFC BANK</strong>
+                        <small>HDFC Bank Limited</small>
+                    </div>
+                    <div class="quantity">8</div>
+                    <div class="avg-price">₹1,720</div>
+                    <div class="current-price">₹1,680</div>
+                    <div class="pnl negative">-₹320 (-2.3%)</div>
+                    <div class="actions">
+                        <button class="btn btn-small btn-outline">Buy More</button>
+                        <button class="btn btn-small btn-danger">Sell</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Actions -->
+    <section class="recommendations">
+        <div class="container">
+            <h2>Recommended Actions</h2>
+            <div class="recommendations-grid">
+                <div class="recommendation-card">
+                    <div class="rec-header">
+                        <h4>Consider Selling HDFC BANK</h4>
+                        <span class="rec-type warning">⚠️ Warning</span>
+                    </div>
+                    <p>AI analysis shows potential further decline. Consider cutting losses.</p>
+                    <div class="rec-confidence">AI Confidence: 78%</div>
+                    <button class="btn btn-small btn-outline">View Analysis</button>
+                </div>
+                
+                <div class="recommendation-card">
+                    <div class="rec-header">
+                        <h4>Add INFOSYS to Portfolio</h4>
+                        <span class="rec-type buy">📈 Buy</span>
+                    </div>
+                    <p>Strong growth potential detected. Good time to diversify your tech holdings.</p>
+                    <div class="rec-confidence">AI Confidence: 85%</div>
+                    <button class="btn btn-small btn-primary">Add to Portfolio</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Stock Modal -->
+    <div id="addStockModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Stock to Portfolio</h3>
+                <span class="close" onclick="hideAddStockModal()">&times;</span>
+            </div>
+            <form id="addStockForm">
+                <div class="form-group">
+                    <label for="stockSymbol">Stock Symbol</label>
+                    <input type="text" id="stockSymbol" placeholder="e.g., RELIANCE" required>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" placeholder="Number of shares" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price per Share</label>
+                    <input type="number" id="price" step="0.01" placeholder="Current market price" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="hideAddStockModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Buy Stock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/scripts.js"></script>
+    <script>
+        function showAddStockModal() {
+            document.getElementById('addStockModal').style.display = 'block';
+        }
+        
+        function hideAddStockModal() {
+            document.getElementById('addStockModal').style.display = 'none';
+        }
+        
+        document.getElementById('addStockForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Stock added to portfolio successfully!');
+            hideAddStockModal();
+            // Simulate adding stock to the table
+            location.reload();
+        });
+    </script>
+</body>
+</html>
